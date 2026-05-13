@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites | Arna Lodge and Room</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar solid-nav">
+            <div class="logo">
+                <a href="/">ARNA LODGE AND ROOM</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/rooms.html" class="active">Rooms & Suites</a></li>
+                <li id="nav-auth-link"><a href="/login.html">Login / Signup</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <div class="page-header">
+            <h1>Our Rooms & Suites</h1>
+            <p>Select your perfect sanctuary from our curated collection.</p>
+        </div>
+
+        <section class="rooms-container" id="rooms-list">
+            <div class="loading-spinner">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Loading premium rooms...
+            </div>
+            <!-- injected by js -->
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Book Room</h2>
+                <p id="modal-room-name" class="modal-subtitle">Room Name</p>
+                <p class="modal-price"><span id="modal-room-price">₹0</span> / night</p>
+            </div>
+            <form id="booking-form">
+                <input type="hidden" id="room_id" name="room_id">
+                <input type="hidden" id="price_per_night" name="price_per_night">
+                
+                <div class="form-group">
+                    <label for="customer_name">Full Name</label>
+                    <input type="text" id="customer_name" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer_phone">Mobile Number</label>
+                    <div class="phone-input-group" style="display: flex; gap: 10px;">
+                        <select id="country_code" style="width: 100px; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius); background-color: rgba(255, 255, 255, 0.05); color: var(--text-color);">
+                            <option value="+91" selected>+91 (IN)</option>
+                            <option value="+1">+1 (US)</option>
+                            <option value="+44">+44 (UK)</option>
+                            <option value="+61">+61 (AU)</option>
+                            <option value="+81">+81 (JP)</option>
+                            <option value="+971">+971 (AE)</option>
+                        </select>
+                        <input type="tel" id="customer_phone" required placeholder="9876543210" style="flex: 1;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="room_quantity">Number of Rooms</label>
+                    <input type="number" id="room_quantity" min="1" value="1" required>
+                    <small id="available_quantity_text" style="color: var(--secondary-color);"></small>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check_in_date">Check-in Date</label>
+                        <input type="date" id="check_in_date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="check_out_date">Check-out Date</label>
+                        <input type="date" id="check_out_date" required>
+                    </div>
+                </div>
+
+                <div class="price-calculator">
+                    <div class="calc-row">
+                        <span>Rate per night:</span>
+                        <span id="display-rate">₹0.00</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Nights:</span>
+                        <span id="display-nights">0</span>
+                    </div>
+                    <div class="calc-row total-row">
+                        <span>Total Price:</span>
+                        <span id="display-total">₹0.00</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="submit-booking-btn">Confirm Booking</button>
+                <div id="booking-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="copyright">
+            <p>&copy; 2026 Arna Lodge and Room. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/app.js"></script>
+    <script>
+        // Load rooms automatically when on this page
+        window.addEventListener('DOMContentLoaded', fetchRooms);
+    </script>
+</body>
+</html>

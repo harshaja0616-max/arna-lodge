@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Arna Lodge and Room</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light admin-body">
+    <header>
+        <nav class="navbar solid-nav admin-nav">
+            <div class="logo">
+                <a href="/">ARNA LODGE AND ROOM ADMIN</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Back to Website</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-content">
+        <div class="admin-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage bookings and hotel operations.</p>
+            </div>
+            <button id="reset-db-btn" class="btn btn-danger"><i class="fa-solid fa-triangle-exclamation"></i> Reset Database</button>
+        </div>
+
+        <div class="table-container">
+            <h2>Recent Bookings</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Phone Number</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Total Paid</th>
+                        <th>Booked On</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-table-body">
+                    <tr>
+                        <td colspan="8" class="text-center loading-cell"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Simple client-side protection for the demo
+        window.addEventListener('DOMContentLoaded', () => {
+            const pwd = prompt("Please enter the Admin Password:");
+            if (pwd !== "admin123") {
+                document.body.innerHTML = "<h1 style='text-align:center; padding: 50px; color: red;'>Access Denied</h1>";
+            } else {
+                fetchAdminBookings();
+            }
+        });
+    </script>
+</body>
+</html>

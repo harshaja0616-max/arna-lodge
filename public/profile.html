@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Arna Lodge and Room</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar solid-nav">
+            <div class="logo">
+                <a href="/">ARNA LODGE AND ROOM</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/rooms.html">Rooms & Suites</a></li>
+                <li id="nav-auth-link"><a href="/profile.html" class="active">My Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-content profile-page">
+        <div class="profile-container">
+            
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h1 id="profile-name">Loading...</h1>
+                        <p id="profile-phone" class="profile-meta">Loading...</p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+
+            <div class="profile-content">
+                <h2>My Bookings</h2>
+                <div id="user-bookings-list" class="bookings-grid">
+                    <div class="loading-spinner">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading bookings...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="copyright">
+            <p>&copy; 2026 Arna Lodge and Room. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/app.js"></script>
+    <script>
+        // Check if logged in before loading profile
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('token')) {
+                window.location.href = '/login.html';
+            } else {
+                fetchUserProfile();
+            }
+        });
+    </script>
+</body>
+</html>
